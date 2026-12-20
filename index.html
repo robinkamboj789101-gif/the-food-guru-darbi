@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Food Guru | Darbi, Sirsa — Serving Quality &amp; Happiness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: 'var(--bg-ivory)',
+            cream: 'var(--bg-cream)',
+            surface: 'var(--bg-surface)',
+            gold: 'var(--accent-gold)',
+            goldDark: 'var(--accent-gold-dark)',
+            charcoal: 'var(--text-charcoal)',
+            muted: 'var(--text-muted)',
+            line: 'var(--border-line)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-ivory: #FAF7F2;
+      --bg-cream: #F3ECE1;
+      --bg-surface: #FFFFFF;
+      --accent-gold: #B8924A;
+      --accent-gold-dark: #947131;
+      --text-charcoal: #1E1D1B;
+      --text-muted: #5C564D;
+      --border-line: #E6DDD0;
+      --radius-card: 18px;
+    }
+    body { background: var(--bg-ivory); color: var(--text-charcoal); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .glass-nav { background: rgba(250, 247, 242, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-line); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-full border border-gold bg-surface text-goldDark font-serif font-bold text-lg flex items-center justify-center">FG</span>
+        <span>
+          <span class="block font-serif text-xl font-bold leading-none">The Food Guru</span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-goldDark mt-0.5">Darbi, Sirsa</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted" aria-label="Primary">
+        <a href="#gallery" class="hover:text-charcoal">Gallery</a>
+        <a href="#menu" class="hover:text-charcoal">Menu</a>
+        <a href="#reviews" class="hover:text-charcoal">Reviews</a>
+        <a href="#faq" class="hover:text-charcoal">FAQ</a>
+        <a href="#contact" class="hover:text-charcoal">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openCart()" class="rounded-full bg-charcoal text-ivory px-4 py-2 text-sm font-semibold hover:bg-goldDark flex items-center gap-2" aria-label="Open cart">
+          <span>Cart</span>
+          <span id="nav-cart-count" class="min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-white text-xs font-bold flex items-center justify-center">0</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-line bg-surface" aria-label="Toggle navigation">&#9776;</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-line px-6 py-4 space-y-2 text-sm font-medium">
+      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-1">Gallery</a>
+      <a href="#menu" onclick="toggleMobileMenu()" class="block py-1">Menu</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" class="block py-1">Reviews</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block py-1">FAQ</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-1">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="border-b border-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-goldDark bg-cream border border-line px-4 py-1.5 rounded-full mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Near Govt School, Darbi, Sirsa
+          </p>
+          <div class="mb-5 inline-flex flex-wrap items-center gap-2.5 text-xs font-medium text-charcoal bg-surface border border-gold/35 rounded-full px-4 py-1.5">
+            <span>Open Daily: 9:00 AM – 9:00 PM</span>
+            <span class="text-gold">&middot;</span>
+            <span id="store-status-indicator" class="font-semibold text-goldDark">Checking hours...</span>
+          </div>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.06]">Serving quality and <span class="italic text-goldDark">happiness.</span></h1>
+          <p class="mt-5 text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+            Pizzas, steamed &amp; tandoori momos, burgers, pasta, sandwiches, shakes, Maggi, and wraps with a strict <strong class="text-charcoal">10 km delivery radius</strong>.
+          </p>
+          <div class="mt-6 bg-surface border border-gold/40 rounded-2xl px-5 py-4 max-w-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-serif text-xl font-bold text-charcoal">Sunday Special — ₹99</span>
+                <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/35 px-2.5 py-0.5 rounded-full">Sundays Only</span>
+              </div>
+              <p class="text-xs text-muted mt-0.5">Small 1-Topping Pizza + Cold Coffee</p>
+            </div>
+            <button type="button" onclick="addToCart('sun-99-combo', 'Sunday Special Combo (Small 1-Topping Pizza + Cold Coffee)', 'Sundays Only', 99); openCart();" class="shrink-0 rounded-full border border-gold bg-cream text-goldDark px-4 py-2 text-xs font-semibold hover:bg-gold hover:text-white">Add Combo</button>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#menu" class="rounded-full bg-charcoal text-ivory px-7 py-3.5 text-sm font-semibold hover:bg-goldDark">Explore Menu</a>
+            <button type="button" onclick="openCart()" class="rounded-full border border-gold bg-surface text-goldDark px-7 py-3.5 text-sm font-semibold hover:bg-cream">Open Order Cart</button>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="rounded-t-[150px] rounded-b-[24px] overflow-hidden border border-gold/40 bg-cream aspect-[4/3]">
+            <img src="./assets/images/hero-poster.png" alt="The Food Guru signature spread" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover object-center scale-105" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Photo Gallery Section -->
+    <section id="gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-b border-line" aria-label="Kitchen photo gallery">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-goldDark mb-2">Visual Showcase</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">From the Darbi Kitchen</h2>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 text-xs text-muted md:text-right">
+          <span class="hidden sm:inline-block w-14 h-px bg-gold/60"></span>
+          <span class="uppercase tracking-[0.18em]">Handcrafted daily in Darbi &middot; Click to inspect</span>
+        </div>
+      </div>
+      <div class="bg-surface/80 border border-gold/30 rounded-3xl p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="bg-ivory border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" onclick="openLightbox('./assets/images/special-pizza.jpg', 'Signature pizza')" class="group aspect-[4/3] w-full overflow-hidden bg-cream focus:outline-none">
+              <img src="./assets/images/special-pizza.jpg" alt="Signature pizza" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-cream\'></div>'" class="w-full h-full object-cover object-center scale-105 transition-transform duration-500 group-hover:scale-110" />
+            </button>
+            <div class="p-4 border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-tight">Signature Heart Pizza</h3>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/30 px-2.5 py-0.5 rounded-full">Hand-Stretched</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">Hand-stretched crust, molten cheese blend, oven-baked finish.</p>
+            </div>
+          </article>
+          <article class="bg-ivory border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" onclick="openLightbox('./assets/images/fries.jpg', 'Crispy fries')" class="group aspect-[4/3] w-full overflow-hidden bg-cream focus:outline-none">
+              <img src="./assets/images/fries.jpg" alt="Crispy fries" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-cream\'></div>'" class="w-full h-full object-cover object-center scale-105 transition-transform duration-500 group-hover:scale-110" />
+            </button>
+            <div class="p-4 border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-tight">Golden Fries</h3>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/30 px-2.5 py-0.5 rounded-full">Crisp Cut</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">Double-crisp outside, fluffy center, served piping hot.</p>
+            </div>
+          </article>
+          <article class="bg-ivory border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" onclick="openLightbox('./assets/images/wrap.png', 'Rolled wrap')" class="group aspect-[4/3] w-full overflow-hidden bg-cream focus:outline-none">
+              <img src="./assets/images/wrap.png" alt="Rolled wrap" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-cream\'></div>'" class="w-full h-full object-cover object-center scale-105 transition-transform duration-500 group-hover:scale-110" />
+            </button>
+            <div class="p-4 border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-tight">Signature Wrap</h3>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/30 px-2.5 py-0.5 rounded-full">Warm Roll</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">Soft toasted flatbread, spiced filling, fresh herb balance.</p>
+            </div>
+          </article>
+          <article class="bg-ivory border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" onclick="openLightbox('./assets/images/noodles.jpg', 'Loaded noodles')" class="group aspect-[4/3] w-full overflow-hidden bg-cream focus:outline-none">
+              <img src="./assets/images/noodles.jpg" alt="Loaded noodles" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-cream\'></div>'" class="w-full h-full object-cover object-center scale-105 transition-transform duration-500 group-hover:scale-110" />
+            </button>
+            <div class="p-4 border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-tight">Masala Noodles</h3>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/30 px-2.5 py-0.5 rounded-full">Wok Tossed</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">Wok-tossed strands, aromatic spices, vibrant veggie crunch.</p>
+            </div>
+          </article>
+          <article class="bg-ivory border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" onclick="openLightbox('./assets/images/sandwich.jpg', 'Grilled sandwich')" class="group aspect-[4/3] w-full overflow-hidden bg-cream focus:outline-none">
+              <img src="./assets/images/sandwich.jpg" alt="Grilled sandwich" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-cream\'></div>'" class="w-full h-full object-cover object-center scale-105 transition-transform duration-500 group-hover:scale-110" />
+            </button>
+            <div class="p-4 border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-tight">Grilled Sandwich</h3>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/30 px-2.5 py-0.5 rounded-full">Grilled Fresh</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">Golden grill marks, rich melted filling, crisp edges.</p>
+            </div>
+          </article>
+          <article class="bg-ivory border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" onclick="openLightbox('./assets/images/pasta.png', 'Pasta bowl')" class="group aspect-[4/3] w-full overflow-hidden bg-cream focus:outline-none">
+              <img src="./assets/images/pasta.png" alt="Pasta bowl" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-cream\'></div>'" class="w-full h-full object-cover object-center scale-105 transition-transform duration-500 group-hover:scale-110" />
+            </button>
+            <div class="p-4 border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-tight">Penne Pasta</h3>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/30 px-2.5 py-0.5 rounded-full">Slow Simmered</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">Al-dente tubes coated in slow-simmered tangy sauce.</p>
+            </div>
+          </article>
+          <article class="bg-ivory border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" onclick="openLightbox('./assets/images/burger.jpg', 'Burger')" class="group aspect-[4/3] w-full overflow-hidden bg-cream focus:outline-none">
+              <img src="./assets/images/burger.jpg" alt="Burger" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-cream\'></div>'" class="w-full h-full object-cover object-center scale-105 transition-transform duration-500 group-hover:scale-110" />
+            </button>
+            <div class="p-4 border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-tight">House Burger</h3>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/30 px-2.5 py-0.5 rounded-full">Toasted Bun</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">Toasted sesame bun, juicy patty, creamy house glaze.</p>
+            </div>
+          </article>
+          <article class="bg-ivory border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" onclick="openLightbox('./assets/images/shakes.jpg', 'Cold shakes')" class="group aspect-[4/3] w-full overflow-hidden bg-cream focus:outline-none">
+              <img src="./assets/images/shakes.jpg" alt="Cold shakes" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-cream\'></div>'" class="w-full h-full object-cover object-center scale-105 transition-transform duration-500 group-hover:scale-110" />
+            </button>
+            <div class="p-4 border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-tight">Chilled Shakes</h3>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/30 px-2.5 py-0.5 rounded-full">Velvet Blend</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">Thick blended texture, velvety finish, café-style pour.</p>
+            </div>
+          </article>
+          <article class="bg-ivory border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" onclick="openLightbox('./assets/images/momos.jpg', 'Momos')" class="group aspect-[4/3] w-full overflow-hidden bg-cream focus:outline-none">
+              <img src="./assets/images/momos.jpg" alt="Momos" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-cream\'></div>'" class="w-full h-full object-cover object-center scale-105 transition-transform duration-500 group-hover:scale-110" />
+            </button>
+            <div class="p-4 border-t border-gold/20 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-tight">Steamed Momos</h3>
+                <span class="shrink-0 text-[10px] uppercase tracking-[0.16em] font-semibold text-goldDark bg-cream border border-gold/30 px-2.5 py-0.5 rounded-full">Fine Pleat</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">Delicate pleated wrappers, savory filling, warm dip pairing.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Menu -->
+    <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-goldDark mb-1">Verified Catalog</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Complete Menu</h2>
+        </div>
+        <input id="menu-search" type="search" placeholder="Search dishes..." oninput="renderMenu()" class="w-full md:w-80 rounded-full border border-line bg-surface px-5 py-3 text-sm focus:outline-none focus:border-gold" />
+      </div>
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4 border-b border-line" role="tablist"></div>
+      <p id="evening-notice" class="hidden mb-6 text-xs font-semibold text-amber-900 bg-cream border border-gold/40 rounded-2xl px-4 py-2.5"></p>
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="reviews" class="bg-cream border-y border-line py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
+        <article class="bg-surface border border-line rounded-[18px] p-6">
+          <p class="text-gold text-sm mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p class="text-sm text-muted">"Tandoori Paneer Tikka Pizza and Cold Coffee are always fresh. Quick WhatsApp ordering."</p>
+          <p class="mt-3 text-xs font-semibold uppercase tracking-wider">Darbi Guest</p>
+        </article>
+        <article class="bg-surface border border-line rounded-[18px] p-6">
+          <p class="text-gold text-sm mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p class="text-sm text-muted">"Mix momos and white sauce pasta near Govt School hit the mark every time."</p>
+          <p class="mt-3 text-xs font-semibold uppercase tracking-wider">Sirsa Regular</p>
+        </article>
+        <article class="bg-surface border border-line rounded-[18px] p-6">
+          <p class="text-gold text-sm mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p class="text-sm text-muted">"Oreo Shake and Peri Peri Fries are favorites around here."</p>
+          <p class="mt-3 text-xs font-semibold uppercase tracking-wider">Local Foodie</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-3">
+      <h2 class="font-serif text-4xl font-semibold text-center mb-8">Frequently Asked</h2>
+      <details class="bg-surface border border-line rounded-2xl px-6 py-4">
+        <summary class="cursor-pointer font-semibold text-sm">What is the delivery radius?</summary>
+        <p class="mt-2 text-sm text-muted">Delivery is strictly limited to 10 km from Near Govt School, Darbi, Sirsa. Self-pickup inquiries can still be placed via WhatsApp.</p>
+      </details>
+      <details class="bg-surface border border-line rounded-2xl px-6 py-4">
+        <summary class="cursor-pointer font-semibold text-sm">How does UPI payment verification work?</summary>
+        <p class="mt-2 text-sm text-muted">Pay <strong>9306593207@fam</strong>, upload your screenshot in checkout, and attach it on WhatsApp. Final approval requires manual owner confirmation before dispatch.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer id="contact" class="bg-surface border-t border-line py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <h3 class="font-serif text-2xl font-bold">The Food Guru</h3>
+        <p class="text-muted mt-1">Serving quality and happiness.</p>
+        <p class="mt-3">Near Govt School, Darbi, Sirsa, Haryana</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=The+food+guru+darbi+sirsa+haryana" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 font-semibold text-goldDark hover:underline">Google Maps &rarr;</a>
+      </div>
+      <div class="space-y-1.5">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-goldDark">Contact</p>
+        <p><a href="https://wa.me/918221935733" target="_blank" rel="noopener noreferrer">WhatsApp: +91 82219 35733</a></p>
+        <p>Phone: +91 87089 43132</p>
+        <p>Phone: +91 97295 77504</p>
+      </div>
+      <div class="space-y-1.5">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-goldDark">Social &amp; UPI</p>
+        <p>Instagram: @the_food_guru1</p>
+        <p>UPI ID: <strong class="select-all">9306593207@fam</strong></p>
+        <p class="text-xs text-muted pt-3">VELVO &copy; <span id="year"></span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Fullscreen Lightbox (Image + Close Button Only) -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-charcoal/90 flex items-center justify-center p-4" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" onclick="closeLightbox()" class="fixed top-5 right-5 w-11 h-11 rounded-full bg-surface text-charcoal text-2xl font-bold flex items-center justify-center" aria-label="Close lightbox">&times;</button>
+    <img id="lightbox-img" src="" alt="" class="max-h-[88vh] max-w-[92vw] object-contain rounded-2xl" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/45" onclick="closeCart()"></div>
+  <aside id="cart-drawer" class="hidden fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory border-l border-line flex flex-col" role="dialog" aria-modal="true" aria-label="Checkout drawer">
+    <div class="px-6 py-4 border-b border-line bg-surface flex items-center justify-between">
+      <h2 class="font-serif text-2xl font-bold">Your Order</h2>
+      <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-full border border-line" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+      <div id="cart-items-list" class="space-y-2.5"></div>
+      <div class="bg-surface border border-line rounded-2xl p-4 flex justify-between text-sm font-semibold">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹0</span>
+      </div>
+      <div class="space-y-3">
+        <input id="cust-name" type="text" placeholder="Full Name *" class="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm" />
+        <input id="cust-phone" type="tel" placeholder="Mobile Number *" class="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm" />
+        <textarea id="cust-address" rows="2" placeholder="Delivery Address / Landmark or lat,lng *" onblur="scheduleAddressDistanceCheck(true)" oninput="scheduleAddressDistanceCheck(false)" class="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm"></textarea>
+        <div class="bg-cream border border-line rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-semibold">10 km Delivery Check</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="checkAddressDistance()" class="rounded-full border border-line bg-surface px-2.5 py-1.5 font-semibold">Check Distance</button>
+              <button type="button" onclick="checkLocation()" class="rounded-full bg-charcoal text-ivory px-3 py-1.5 font-semibold">Use Current Location</button>
+            </div>
+          </div>
+          <p id="distance-status" class="text-muted">Verify distance from The Food Guru, Darbi, Sirsa.</p>
+          <p id="matched-place-label" class="hidden text-[11px] text-muted"></p>
+          <label class="flex items-center gap-2 pt-1">
+            <input id="pickup-toggle" type="checkbox" onchange="updateCheckoutButton()" />
+            <span>Self pickup / takeaway inquiry (skip 10 km block)</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-sm">
+          <label class="border border-line bg-surface rounded-xl p-3 flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="payment" value="COD" checked onchange="togglePaymentUI()" />
+            <span>COD</span>
+          </label>
+          <label class="border border-line bg-surface rounded-xl p-3 flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="payment" value="UPI" onchange="togglePaymentUI()" />
+            <span>UPI</span>
+          </label>
+        </div>
+        <div id="upi-box" class="hidden bg-surface border border-gold/50 rounded-2xl p-4 space-y-3 text-xs">
+          <div class="flex justify-between"><span>UPI ID:</span><strong class="select-all">9306593207@fam</strong></div>
+          <div class="flex gap-2">
+            <button type="button" onclick="copyUPI()" class="flex-1 rounded-lg border border-line bg-cream py-2 font-semibold">Copy UPI</button>
+            <a id="upi-pay-link" href="upi://pay?pa=9306593207@fam&pn=The%20Food%20Guru&cu=INR" class="flex-1 text-center rounded-lg bg-gold text-white py-2 font-semibold">Open UPI</a>
+          </div>
+          <div>
+            <label for="upi-screenshot" class="block font-semibold mb-1">Upload Payment Screenshot *</label>
+            <input id="upi-screenshot" type="file" accept="image/*" onchange="handleScreenshot(this)" class="w-full text-xs" />
+            <p id="screenshot-status" class="mt-1.5 text-muted">Status: <strong>PENDING</strong> (Attach in WhatsApp; owner verifies manually before dispatch.)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="px-6 py-4 border-t border-line bg-surface">
+      <p id="checkout-error" class="hidden text-xs text-red-700 font-medium mb-2"></p>
+      <button id="whatsapp-order-btn" type="button" onclick="placeWhatsAppOrder()" class="w-full rounded-full bg-charcoal text-ivory py-3.5 text-sm font-semibold hover:bg-goldDark disabled:opacity-50">Place Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    const SHOP_COORDS = { lat: 29.57775, lng: 75.15578, label: 'The Food Guru, Darbi, Sirsa' };
+    const STORE_COORDS = SHOP_COORDS;
+    const MAX_DELIVERY_RULE_KM = 10;
+    const WHATSAPP_NUMBER = '918221935733';
+    const UPI_ID = '9306593207@fam';
+    const HR_PB_VIEWBOX = '73.8,27.6,77.6,32.6';
+
+    // Exact local Google Maps driving distance table (checked FIRST — zero API error)
+    // Update or add exact Google Maps road distance (km) & minutes (mins) here anytime.
+    const DARBI_LOCAL_KM = {
+      darbi: { label: 'Darbi, Sirsa', km: 0, mins: 0 },
+      dadbi: { label: 'Darbi, Sirsa', km: 0, mins: 0 },
+      'darbi village': { label: 'Darbi, Sirsa', km: 0, mins: 0 },
+
+      bharokhan: { label: 'Bharokhan, Sirsa', km: 5.9, mins: 12 },
+      bharokha: { label: 'Bharokhan, Sirsa', km: 5.9, mins: 12 },
+      barokhan: { label: 'Bharokhan, Sirsa', km: 5.9, mins: 12 },
+
+      panihari: { label: 'Panihari, Sirsa', km: 9.5, mins: 17 },
+
+      // Update these from Google Maps if needed:
+      'sangar sadha': { label: 'Sangar Sadha, Sirsa', km: 6.5, mins: 13 },
+      'sangar sada': { label: 'Sangar Sadha, Sirsa', km: 6.5, mins: 13 },
+      farwai: { label: 'Farwai, Sirsa', km: 5.2, mins: 11 },
+      kirarkot: { label: 'Kirarkot, Sirsa', km: 4.8, mins: 10 },
+      baruwali: { label: 'Baruwali, Sirsa', km: 7.4, mins: 14 },
+      'jhanda khurd': { label: 'Jhanda Khurd, Sirsa', km: 6.8, mins: 13 },
+      panjmala: { label: 'Panjmala, Sirsa', km: 7.6, mins: 15 },
+    };
+
+    const MENU_DATA = [
+      { category: 'Pizza', items: [
+        { id: 'pz-margherita', name: 'Margherita Pizza', desc: 'Cheese, Passata', variants: [{ label: 'S', price: 119 }, { label: 'M', price: 219 }, { label: 'L', price: 300 }] },
+        { id: 'pz-veggie', name: 'Veggie Pizza', desc: 'Onion, Capsicum, Corn', variants: [{ label: 'S', price: 119 }, { label: 'M', price: 219 }, { label: 'L', price: 349 }] },
+        { id: 'pz-farmfresh', name: 'Farm Fresh Pizza', desc: 'Onion, Capsicum, Tomato, Mushroom', variants: [{ label: 'S', price: 119 }, { label: 'M', price: 199 }, { label: 'L', price: 299 }] },
+        { id: 'pz-americano', name: 'Americano Pizza', desc: 'Chicken, Corn, Capsicum, Red Paprika, Jalapeno, Black Olive', variants: [{ label: 'S', price: 149 }, { label: 'M', price: 219 }, { label: 'L', price: 349 }] },
+        { id: 'pz-mexicano', name: 'Mexicano Pizza', desc: 'Chicken, Paneer, Capsicum, Red Paprika, Jalapenos, Black Olive', variants: [{ label: 'S', price: 149 }, { label: 'M', price: 219 }, { label: 'L', price: 349 }] },
+        { id: 'pz-tandoori-paneer', name: 'Tandoori Paneer Tikka Pizza', desc: 'Capsicum, Marinated Paneer, Seasoning', variants: [{ label: 'S', price: 119 }, { label: 'M', price: 249 }, { label: 'L', price: 349 }] },
+      ]},
+      { category: 'Single Topping', items: [
+        { id: 'st-onion', name: 'Onion', desc: 'Single topping pizza', variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'st-capsicum', name: 'Capsicum', desc: 'Single topping pizza', variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'st-corn', name: 'Corn', desc: 'Single topping pizza', variants: [{ label: 'Regular', price: 89 }] },
+      ]},
+      { category: 'Double Topping', items: [
+        { id: 'dt-corn-paneer', name: 'Corn+Paneer', desc: 'Double topping pizza', variants: [{ label: 'Regular', price: 99 }] },
+        { id: 'dt-onion-paneer', name: 'Onion+Paneer', desc: 'Double topping pizza', variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'dt-onion-capsicum', name: 'Onion+Capsicum', desc: 'Double topping pizza', variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'dt-corn-capsicum', name: 'Corn+Capsicum', desc: 'Double topping pizza', variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'dt-corn-onion', name: 'Corn+Onion', desc: 'Double topping pizza', variants: [{ label: 'Regular', price: 89 }] },
+      ]},
+      { category: 'Momos', items: [
+        { id: 'mm-veg', name: 'Veg Momos', desc: 'Steamed / Fried / Tandoori', eveningOnly: true, variants: [{ label: 'Steamed', price: 59 }, { label: 'Fried', price: 69 }, { label: 'Tandoori', price: 79 }] },
+        { id: 'mm-paneer', name: 'Paneer Momos', desc: 'Steamed / Fried / Tandoori', eveningOnly: true, variants: [{ label: 'Steamed', price: 69 }, { label: 'Fried', price: 79 }, { label: 'Tandoori', price: 89 }] },
+        { id: 'mm-chicken', name: 'Chicken Momos', desc: 'Steamed / Fried / Tandoori', eveningOnly: true, variants: [{ label: 'Steamed', price: 79 }, { label: 'Fried', price: 89 }, { label: 'Tandoori', price: 99 }] },
+        { id: 'mm-mix', name: 'Mix Momos (Chicken + Paneer)', desc: 'Steamed / Fried / Tandoori', eveningOnly: true, variants: [{ label: 'Steamed', price: 89 }, { label: 'Fried', price: 99 }, { label: 'Tandoori', price: 109 }] },
+      ]},
+      { category: 'Snacks', items: [
+        { id: 'sn-plain', name: 'Plain Fries', desc: 'Crispy fries', eveningOnly: true, variants: [{ label: 'Regular', price: 59 }] },
+        { id: 'sn-peri', name: 'Peri Peri Fries', desc: 'Spiced fries', eveningOnly: true, variants: [{ label: 'Regular', price: 69 }] },
+        { id: 'sn-cheese', name: 'Cheese Fries', desc: 'Cheesy fries', eveningOnly: true, variants: [{ label: 'Regular', price: 79 }] },
+        { id: 'sn-garlic', name: 'Garlic Bread', desc: 'Toasted herb bread', variants: [{ label: 'Regular', price: 89 }] },
+      ]},
+      { category: 'Burger', items: [
+        { id: 'bg-veg', name: 'Veg Burger', desc: 'Classic burger', variants: [{ label: 'Regular', price: 69 }] },
+        { id: 'bg-aloo', name: 'Aloo Tikki Burger', desc: 'Crispy tikki burger', variants: [{ label: 'Regular', price: 79 }] },
+        { id: 'bg-paneer', name: 'Paneer Burger', desc: 'Paneer patty burger', variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'bg-spicy-paneer', name: 'Spicy Paneer Burger', desc: 'Spiced paneer burger', variants: [{ label: 'Regular', price: 99 }] },
+        { id: 'bg-tandoori', name: 'Tandoori Burger', desc: 'Tandoori style burger', variants: [{ label: 'Regular', price: 109 }] },
+      ]},
+      { category: 'Pasta', items: [
+        { id: 'ps-red', name: 'Red Sauce Pasta', desc: 'Tomato herb sauce', variants: [{ label: 'Regular', price: 79 }] },
+        { id: 'ps-white', name: 'White Sauce Pasta', desc: 'Creamy sauce', variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'ps-pink', name: 'Pink Sauce Pasta', desc: 'Blended sauce', variants: [{ label: 'Regular', price: 99 }] },
+        { id: 'ps-mix', name: 'Mix Sauce Pasta', desc: 'Signature mix sauce', variants: [{ label: 'Regular', price: 109 }] },
+        { id: 'ps-tandoori', name: 'Tandoori Pasta', desc: 'Tandoori spiced pasta', variants: [{ label: 'Regular', price: 119 }] },
+      ]},
+      { category: 'Sandwich', items: [
+        { id: 'sw-veg', name: 'Veg Sandwich', desc: 'Fresh sandwich', variants: [{ label: 'Regular', price: 59 }] },
+        { id: 'sw-paneer', name: 'Paneer Tikka Sandwich', desc: 'Paneer tikka filling', variants: [{ label: 'Regular', price: 69 }] },
+        { id: 'sw-club', name: 'Club Sandwich', desc: 'Layered sandwich', variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'sw-grilled', name: 'Grilled Sandwich', desc: 'Crisp grilled', variants: [{ label: 'Regular', price: 99 }] },
+        { id: 'sw-tandoori', name: 'Tandoori Sandwich', desc: 'Tandoori spiced', variants: [{ label: 'Regular', price: 109 }] },
+      ]},
+      { category: 'Shakes', items: [
+        { id: 'sh-cold-coffee', name: 'Cold Coffee', desc: 'Chilled coffee', variants: [{ label: 'Regular', price: 49 }] },
+        { id: 'sh-vanilla', name: 'Vanilla Shake', desc: 'Classic vanilla', variants: [{ label: 'Regular', price: 56 }] },
+        { id: 'sh-oreo', name: 'Oreo Shake', desc: 'Oreo blend', variants: [{ label: 'Regular', price: 69 }] },
+        { id: 'sh-butterscotch', name: 'Butterscotch Shake', desc: 'Butterscotch blend', variants: [{ label: 'Regular', price: 69 }] },
+        { id: 'sh-kitkat', name: 'Kit Kat Shake', desc: 'Kit Kat blend', variants: [{ label: 'Regular', price: 79 }] },
+      ]},
+      { category: 'Arcade (Maggi)', items: [
+        { id: 'mg-paneer', name: 'Paneer Maggi', desc: 'Paneer Maggi', variants: [{ label: 'Regular', price: 39 }] },
+        { id: 'mg-bumble', name: 'Bumble Maggi', desc: 'Bumble Maggi', variants: [{ label: 'Regular', price: 49 }] },
+        { id: 'mg-double', name: 'Double Maggi', desc: 'Double portion', variants: [{ label: 'Regular', price: 59 }] },
+        { id: 'mg-corn-cheese', name: 'Corn Cheese Maggi', desc: 'Corn & cheese', variants: [{ label: 'Regular', price: 69 }] },
+        { id: 'mg-tandoori', name: 'Tandoori Maggi', desc: 'Tandoori Maggi', variants: [{ label: 'Regular', price: 79 }] },
+      ]},
+      { category: 'Wraps', items: [
+        { id: 'wr-veg', name: 'Veg Wrap', desc: 'Fresh veg wrap', variants: [{ label: 'Regular', price: 49 }] },
+        { id: 'wr-paneer', name: 'Paneer Wrap', desc: 'Paneer wrap', variants: [{ label: 'Regular', price: 69 }] },
+        { id: 'wr-chicken', name: 'Chicken Wrap', desc: 'Chicken wrap', variants: [{ label: 'Regular', price: 79 }] },
+        { id: 'wr-spicy-paneer', name: 'Spicy Paneer Wrap', desc: 'Spicy paneer wrap', variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'wr-tandoori', name: 'Tandoori Wrap', desc: 'Tandoori wrap', variants: [{ label: 'Regular', price: 99 }] },
+      ]},
+      { category: 'Evening Kitchen (4 PM+)', items: [
+        { id: 'ev-fries', name: 'Fries', desc: 'Crispy evening fries', eveningOnly: true, variants: [{ label: 'Regular', price: 59 }] },
+        { id: 'ev-momos', name: 'Momos', desc: 'Steamed evening momos', eveningOnly: true, variants: [{ label: 'Regular', price: 59 }] },
+        { id: 'ev-manchurian', name: 'Manchurian', desc: 'Wok-tossed evening bowl', eveningOnly: true, variants: [{ label: 'Regular', price: 89 }] },
+        { id: 'ev-chana-soup', name: 'Chana Soup', desc: 'Warm spiced evening soup', eveningOnly: true, variants: [{ label: 'Regular', price: 69 }] },
+      ]},
+    ];
+
+    let activeCategory = 'All';
+    let selectedVariants = {};
+    let cart = JSON.parse(localStorage.getItem('tfg_velvo_cart') || '[]');
+    let verifiedDistanceKm = null;
+    let drivingDistanceLabel = '';
+    let userCoords = null;
+    let uploadedScreenshot = null;
+    let blockedEveningMessage = '';
+    let eveningOverride = null;
+    let addressDebounceTimer = null;
+    let distanceRequestSeq = 0;
+
+    const istFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+
+    function getISTMinutesOfDay() {
+      const parts = istFormatter.formatToParts(new Date());
+      const hourPart = parts.find(p => p.type === 'hour');
+      const minutePart = parts.find(p => p.type === 'minute');
+      const hours = Number(hourPart ? hourPart.value : 0) % 24;
+      const minutes = Number(minutePart ? minutePart.value : 0);
+      return hours * 60 + minutes;
+    }
+
+    function isEveningMenuOpenIST() {
+      if (eveningOverride !== null) return Boolean(eveningOverride);
+      return getISTMinutesOfDay() >= 16 * 60;
+    }
+
+    function isEveningMenuOpen() { return isEveningMenuOpenIST(); }
+    function isEveningAvailableNow() { return isEveningMenuOpenIST(); }
+
+    window.__setEveningOverride = function (value) {
+      if (value !== true && value !== false && value !== null) throw new Error('Use true, false, or null');
+      eveningOverride = value;
+      if (value !== null) blockedEveningMessage = '';
+      syncEveningAvailability();
+      return eveningOverride;
+    };
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function updateStoreHoursStatus() {
+      const minutes = getISTMinutesOfDay();
+      const isOpen = minutes >= 9 * 60 && minutes < 21 * 60;
+      const statusEl = document.getElementById('store-status-indicator');
+      if (statusEl) statusEl.textContent = isOpen ? 'Open Now' : 'Closed • Opens at 9:00 AM';
+    }
+
+    function openLightbox(src, alt) {
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      img.alt = alt;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
+
+    function renderTabs() {
+      const cats = ['All', ...MENU_DATA.map(c => c.category)];
+      document.getElementById('category-tabs').innerHTML = cats.map(cat =>
+        `<button type="button" role="tab" aria-selected="${cat === activeCategory}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')" class="whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border ${cat === activeCategory ? 'bg-charcoal text-ivory border-charcoal' : 'bg-surface text-muted border-line hover:border-gold'}">${cat}</button>`
+      ).join('');
+    }
+    function setCategory(cat) { activeCategory = cat; blockedEveningMessage = ''; renderTabs(); renderMenu(); }
+    function selectVariant(id, idx) { selectedVariants[id] = idx; renderMenu(); }
+
+    function addToCart(id, name, variant, price, eveningOnly = false) {
+      if (eveningOnly && !isEveningMenuOpenIST()) {
+        blockedEveningMessage = 'Available after 4:00 PM — cannot add right now.';
+        renderMenu();
+        return;
+      }
+      blockedEveningMessage = '';
+      const key = `${id}__${variant}`;
+      const found = cart.find(i => i.key === key);
+      if (found) found.qty += 1;
+      else cart.push({ key, id, name, variant, price, qty: 1 });
+      localStorage.setItem('tfg_velvo_cart', JSON.stringify(cart));
+      updateCartUI(); renderMenu();
+    }
+    function changeQty(key, delta) {
+      const idx = cart.findIndex(i => i.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      localStorage.setItem('tfg_velvo_cart', JSON.stringify(cart));
+      updateCartUI(); renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById('menu-search').value.trim().toLowerCase();
+      const eveningOpen = isEveningMenuOpenIST();
+      const noticeEl = document.getElementById('evening-notice');
+      if (blockedEveningMessage && !eveningOpen) {
+        noticeEl.textContent = blockedEveningMessage;
+        noticeEl.classList.remove('hidden');
+      } else {
+        blockedEveningMessage = '';
+        noticeEl.textContent = '';
+        noticeEl.classList.add('hidden');
+      }
+
+      const cards = [];
+      MENU_DATA.forEach(group => {
+        if (activeCategory !== 'All' && group.category !== activeCategory) return;
+        group.items.forEach(item => {
+          if (q && !`${item.name} ${item.desc} ${group.category}`.toLowerCase().includes(q)) return;
+          const vIdx = selectedVariants[item.id] || 0;
+          const v = item.variants[vIdx];
+          const key = `${item.id}__${v.label}`;
+          const inCart = cart.find(i => i.key === key);
+          const isEveningItem = Boolean(item.eveningOnly);
+          const badgeText = isEveningItem ? (eveningOpen ? 'After 4:00 PM · Open' : 'After 4:00 PM') : group.category;
+
+          cards.push(`
+            <article class="bg-surface border border-line rounded-[18px] p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-[10px] uppercase tracking-[0.18em] font-semibold text-goldDark">${badgeText}</span>
+                  <span class="font-serif text-xl font-bold">₹${v.price}</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold mt-1">${item.name}</h3>
+                <p class="text-xs text-muted mt-1">${item.desc}</p>
+                ${item.variants.length > 1 ? `<div class="flex flex-wrap gap-1.5 mt-3">${item.variants.map((vr, i) => `<button type="button" onclick="selectVariant('${item.id}', ${i})" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${i === vIdx ? 'bg-gold text-white border-gold' : 'bg-ivory text-muted border-line'}">${vr.label} · ₹${vr.price}</button>`).join('')}</div>` : ''}
+              </div>
+              <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-2">
+                <span class="text-xs text-muted">${v.label}</span>
+                ${inCart
+                  ? `<div class="inline-flex items-center gap-2 rounded-full bg-cream border border-gold px-2 py-1"><button type="button" onclick="changeQty('${key}', -1)" class="w-7 h-7 rounded-full bg-surface font-bold">&minus;</button><span class="text-sm font-bold">${inCart.qty}</span><button type="button" onclick="changeQty('${key}', 1)" class="w-7 h-7 rounded-full bg-charcoal text-ivory font-bold">+</button></div>`
+                  : (isEveningItem && !eveningOpen)
+                    ? `<button type="button" onclick="addToCart('${item.id}', '${item.name.replace(/'/g, "\\'")}', '${v.label}', ${v.price}, true)" class="rounded-full border border-gold/50 bg-cream text-goldDark px-3 py-1.5 text-[11px] font-semibold">After 4:00 PM</button>`
+                    : `<button type="button" onclick="addToCart('${item.id}', '${item.name.replace(/'/g, "\\'")}', '${v.label}', ${v.price}, ${isEveningItem})" class="w-10 h-10 rounded-full bg-charcoal text-ivory text-xl flex items-center justify-center hover:bg-goldDark" aria-label="Add ${item.name}">+</button>`}
+              </div>
+            </article>
+          `);
+        });
+      });
+      document.getElementById('menu-grid').innerHTML = cards.join('') || '<p class="col-span-full text-center text-muted py-10">No matching items.</p>';
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.qty * i.price, 0);
+      document.getElementById('nav-cart-count').textContent = count;
+      document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
+      document.getElementById('upi-pay-link').href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('The Food Guru')}&am=${subtotal}&cu=INR`;
+      document.getElementById('cart-items-list').innerHTML = cart.length
+        ? cart.map(i => `<div class="bg-surface border border-line rounded-2xl p-3 flex items-center justify-between gap-2"><div><p class="text-sm font-semibold">${i.name}</p><p class="text-xs text-muted">${i.variant} · ₹${i.price} each</p></div><div class="flex items-center gap-1.5"><button type="button" onclick="changeQty('${i.key}', -1)" class="w-7 h-7 rounded-full border border-line font-bold">&minus;</button><span class="text-sm font-bold w-5 text-center">${i.qty}</span><button type="button" onclick="changeQty('${i.key}', 1)" class="w-7 h-7 rounded-full bg-charcoal text-ivory font-bold">+</button></div></div>`).join('')
+        : '<p class="text-sm text-muted text-center py-6 bg-surface border border-line rounded-2xl">Cart is empty. Tap + on any dish.</p>';
+      updateCheckoutButton();
+    }
+
+    function openCart() { document.getElementById('cart-backdrop').classList.remove('hidden'); document.getElementById('cart-drawer').classList.remove('hidden'); }
+    function closeCart() { document.getElementById('cart-backdrop').classList.add('hidden'); document.getElementById('cart-drawer').classList.add('hidden'); }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    function togglePaymentUI() {
+      const mode = document.querySelector('input[name="payment"]:checked').value;
+      document.getElementById('upi-box').classList.toggle('hidden', mode !== 'UPI');
+    }
+    function copyUPI() { navigator.clipboard?.writeText(UPI_ID); }
+    function handleScreenshot(input) {
+      uploadedScreenshot = input.files?.[0] || null;
+      document.getElementById('screenshot-status').innerHTML = uploadedScreenshot
+        ? `File: <strong>${uploadedScreenshot.name}</strong> · Status: <strong>NEEDS_MANUAL_REVIEW</strong> (Attach in WhatsApp.)`
+        : 'Status: <strong>PENDING</strong> (Attach in WhatsApp; owner verifies manually before dispatch.)';
+    }
+
+    function normalizeAddressKey(text = '') {
+      return (text || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function lookupLocalDarbiKm(rawAddress = '') {
+      const norm = normalizeAddressKey(rawAddress);
+      if (!norm) return null;
+      if (DARBI_LOCAL_KM[norm]) return DARBI_LOCAL_KM[norm];
+      const keys = Object.keys(DARBI_LOCAL_KM).sort((a, b) => b.length - a.length);
+      for (const key of keys) {
+        const pattern = new RegExp(`(^|\\s)${key.replace(/\s+/g, '\\s+')}(\\s|$)`);
+        if (pattern.test(norm)) return DARBI_LOCAL_KM[key];
+      }
+      return null;
+    }
+
+    function haversineKm(a, b, c, d) {
+      const R = 6371, p = (c - a) * Math.PI / 180, q = (d - b) * Math.PI / 180;
+      const x = Math.sin(p / 2) ** 2 + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin(q / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+    }
+
+    function parseLatLngInput(raw) {
+      const m = (raw || '').trim().match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+      if (!m) return null;
+      const lat = Number(m[1]), lng = Number(m[2]);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat, lng };
+    }
+
+    function isHaryanaOrPunjab(text = '') {
+      const s = (text || '').toLowerCase();
+      return s.includes('haryana') || s.includes('punjab');
+    }
+
+    function formatPlaceLabel(name = '', district = '', state = '') {
+      const parts = [name, district, state]
+        .map(p => (p || '').trim())
+        .filter(Boolean);
+      return parts.filter((p, i) => i === 0 || p.toLowerCase() !== parts[i - 1].toLowerCase()).join(', ');
+    }
+
+    function extractNominatimCandidate(r) {
+      const lat = Number(r.lat);
+      const lng = Number(r.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+      const addr = r.address || {};
+      const state = addr.state || '';
+      const district = addr.state_district || addr.county || addr.city || addr.town || addr.village || '';
+      const primaryName =
+        r.name ||
+        addr.village ||
+        addr.town ||
+        addr.city ||
+        addr.suburb ||
+        addr.hamlet ||
+        (r.display_name ? r.display_name.split(',')[0].trim() : '');
+      const displayName = r.display_name || '';
+
+      if (!isHaryanaOrPunjab(`${state} ${displayName}`)) return null;
+
+      return {
+        coords: { lat, lng },
+        label: formatPlaceLabel(primaryName, district, state) || displayName,
+        distFromShop: haversineKm(SHOP_COORDS.lat, SHOP_COORDS.lng, lat, lng),
+      };
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function geocodeNominatimHRPB(queryText, bounded = true) {
+      const boundedParam = bounded ? '&bounded=1' : '&bounded=0';
+      const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=in&viewbox=${HR_PB_VIEWBOX}${boundedParam}&q=${encodeURIComponent(queryText)}`;
+      const res = await fetchWithTimeout(url, { headers: { Accept: 'application/json' } }, 5000);
+      if (!res.ok) return null;
+      const results = await res.json();
+      if (!Array.isArray(results) || !results.length) return null;
+
+      const valid = results.map(extractNominatimCandidate).filter(Boolean);
+      if (!valid.length) return null;
+      valid.sort((a, b) => a.distFromShop - b.distFromShop);
+      return valid[0];
+    }
+
+    async function geocodePhotonHRPB(rawAddress) {
+      const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(rawAddress)}&limit=5`;
+      const res = await fetchWithTimeout(url, { headers: { Accept: 'application/json' } }, 5000);
+      if (!res.ok) return null;
+      const data = await res.json();
+      const features = data?.features;
+      if (!Array.isArray(features) || !features.length) return null;
+
+      const valid = [];
+      for (const f of features) {
+        const coordsArr = f?.geometry?.coordinates;
+        if (!Array.isArray(coordsArr) || coordsArr.length < 2) continue;
+        const lng = Number(coordsArr[0]);
+        const lat = Number(coordsArr[1]);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+
+        const props = f.properties || {};
+        const state = props.state || '';
+        const district = props.county || props.city || props.district || '';
+        const name = props.name || rawAddress;
+        const country = (props.countrycode || props.country || '').toLowerCase();
+
+        if (country && country !== 'in' && country !== 'india') continue;
+        if (!isHaryanaOrPunjab(`${state} ${district} ${name}`)) continue;
+
+        valid.push({
+          coords: { lat, lng },
+          label: formatPlaceLabel(name, district, state),
+          distFromShop: haversineKm(SHOP_COORDS.lat, SHOP_COORDS.lng, lat, lng),
+        });
+      }
+
+      if (!valid.length) return null;
+      valid.sort((a, b) => a.distFromShop - b.distFromShop);
+      return valid[0];
+    }
+
+    async function geocodeAddress(rawAddress) {
+      const directCoords = parseLatLngInput(rawAddress);
+      if (directCoords) {
+        return {
+          coords: directCoords,
+          label: `${directCoords.lat.toFixed(5)}, ${directCoords.lng.toFixed(5)}`,
+          source: 'Coordinates',
+        };
+      }
+
+      const queries = [
+        `${rawAddress}, Haryana, India`,
+        `${rawAddress}, Punjab, India`,
+        `${rawAddress}, India`,
+      ];
+
+      for (const bounded of [true, false]) {
+        for (const q of queries) {
+          try {
+            const hit = await geocodeNominatimHRPB(q, bounded);
+            if (hit) return { coords: hit.coords, label: hit.label, source: 'Map' };
+          } catch (_) {}
+        }
+      }
+
+      try {
+        const hit = await geocodePhotonHRPB(rawAddress);
+        if (hit) return { coords: hit.coords, label: hit.label, source: 'Photon' };
+      } catch (_) {}
+
+      return null;
+    }
+
+    async function resolveDistance(origin, shopCoords = SHOP_COORDS) {
+      const straightKm = haversineKm(shopCoords.lat, shopCoords.lng, origin.lat, origin.lng);
+      const gmKey = window.GOOGLE_MAPS_API_KEY || '';
+      if (gmKey) {
+        try {
+          const gmUrl = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.lat},${origin.lng}&destinations=${shopCoords.lat},${shopCoords.lng}&mode=driving&key=${encodeURIComponent(gmKey)}`;
+          const gmRes = await fetchWithTimeout(gmUrl, {}, 5000);
+          if (gmRes.ok) {
+            const gmData = await gmRes.json();
+            const elem = gmData?.rows?.[0]?.elements?.[0];
+            if (elem && elem.status === 'OK') {
+              return {
+                km: Number((elem.distance.value / 1000).toFixed(1)),
+                mins: Math.round(elem.duration.value / 60),
+                approx: false,
+              };
+            }
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${shopCoords.lng},${shopCoords.lat};${origin.lng},${origin.lat}?overview=false`;
+        const res = await fetchWithTimeout(osrmUrl, {}, 5000);
+        if (res.ok) {
+          const data = await res.json();
+          const route = data?.routes?.[0];
+          if (route && typeof route.distance === 'number') {
+            return {
+              km: Number((route.distance / 1000).toFixed(1)),
+              mins: Math.round((route.duration || 0) / 60),
+              approx: false,
+            };
+          }
+        }
+      } catch (_) {}
+
+      const estKm = Number((straightKm * 1.25).toFixed(1));
+      return {
+        km: estKm,
+        mins: Math.max(1, Math.round(estKm * 2.5)),
+        approx: true,
+      };
+    }
+
+    async function reverseGeocode(coords) {
+      try {
+        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords.lat}&lon=${coords.lng}`;
+        const res = await fetchWithTimeout(url, { headers: { Accept: 'application/json' } }, 4000);
+        if (!res.ok) return '';
+        const data = await res.json();
+        return data?.display_name || '';
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function setMatchedLabel(text = '') {
+      const el = document.getElementById('matched-place-label');
+      if (!el) return;
+      if (text) {
+        el.textContent = `Matched: ${text}`;
+        el.classList.remove('hidden');
+      } else {
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
+    }
+
+    function setDistanceStatus(message, tone = 'muted', matchedText = '') {
+      verifiedDistanceKm = null;
+      drivingDistanceLabel = '';
+      setMatchedLabel(matchedText);
+      const el = document.getElementById('distance-status');
+      if (tone === 'ok') el.innerHTML = `<span class="text-green-800 font-semibold">${message}</span>`;
+      else if (tone === 'warn') el.innerHTML = `<span class="text-amber-900 font-medium">${message}</span>`;
+      else el.textContent = message;
+      updateCheckoutButton();
+    }
+
+    async function applyCoordinatesDistance(coords, seq, labelPrefix, matchedText = '') {
+      const routeInfo = await resolveDistance(coords, SHOP_COORDS);
+      if (seq !== distanceRequestSeq) return;
+
+      verifiedDistanceKm = routeInfo.km;
+      const distText = routeInfo.approx
+        ? `(approx. ~${routeInfo.km.toFixed(1)} km)`
+        : `(${routeInfo.km.toFixed(1)} km · ~${routeInfo.mins} mins)`;
+      drivingDistanceLabel = routeInfo.approx
+        ? `approx. ~${routeInfo.km.toFixed(1)} km`
+        : `${routeInfo.km.toFixed(1)} km · ~${routeInfo.mins} mins`;
+
+      const within = routeInfo.km <= MAX_DELIVERY_RULE_KM;
+      const statusText = within
+        ? `Within 10 km ${distText} — Delivery Available`
+        : `Outside 10 km ${distText} — Available only within 10 km`;
+
+      setMatchedLabel(matchedText);
+      document.getElementById('distance-status').innerHTML =
+        `<span class="${within ? 'text-green-800' : 'text-red-700'} font-semibold">${statusText}</span>`;
+      updateCheckoutButton();
+    }
+
+    function checkLocation() {
+      const el = document.getElementById('distance-status');
+      if (!navigator.geolocation) {
+        setDistanceStatus("Tap 'Use Current Location' or select Self pickup", 'warn');
+        return;
+      }
+      const seq = ++distanceRequestSeq;
+      verifiedDistanceKm = null;
+      drivingDistanceLabel = '';
+      setMatchedLabel('');
+      el.textContent = 'Calculating distance...';
+      updateCheckoutButton();
+      navigator.geolocation.getCurrentPosition(
+        async pos => {
+          if (seq !== distanceRequestSeq) return;
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          const addrInput = document.getElementById('cust-address');
+          const placeName = await reverseGeocode(userCoords);
+          if (seq !== distanceRequestSeq) return;
+          if (addrInput && !addrInput.value.trim() && placeName) addrInput.value = placeName;
+          await applyCoordinatesDistance(
+            userCoords,
+            seq,
+            'GPS',
+            placeName || `${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)}`
+          );
+        },
+        () => {
+          if (seq !== distanceRequestSeq) return;
+          setDistanceStatus("Tap 'Use Current Location' or select Self pickup", 'warn');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    async function checkAddressDistance() {
+      const rawAddress = (document.getElementById('cust-address')?.value || '').trim();
+      if (!rawAddress) {
+        setDistanceStatus("Tap 'Use Current Location' or select Self pickup", 'warn');
+        return;
+      }
+
+      const seq = ++distanceRequestSeq;
+      verifiedDistanceKm = null;
+      drivingDistanceLabel = '';
+      setMatchedLabel('');
+
+      // 1) Check exact local table FIRST (zero API error, instant match)
+      const localMatch = lookupLocalDarbiKm(rawAddress);
+      if (localMatch) {
+        verifiedDistanceKm = localMatch.km;
+        const distText = `(${localMatch.km.toFixed(1)} km · ~${localMatch.mins} mins)`;
+        drivingDistanceLabel = `${localMatch.km.toFixed(1)} km · ~${localMatch.mins} mins`;
+        const within = localMatch.km <= MAX_DELIVERY_RULE_KM;
+        const statusText = within
+          ? `Within 10 km ${distText} — Delivery Available`
+          : `Outside 10 km ${distText} — Available only within 10 km`;
+        setMatchedLabel(localMatch.label);
+        document.getElementById('distance-status').innerHTML =
+          `<span class="${within ? 'text-green-800' : 'text-red-700'} font-semibold">${statusText}</span>`;
+        updateCheckoutButton();
+        return;
+      }
+
+      // 2) Fallback for other Haryana/Punjab locations (Nominatim + Photon + OSRM)
+      document.getElementById('distance-status').textContent = 'Calculating distance...';
+      updateCheckoutButton();
+
+      const result = await geocodeAddress(rawAddress);
+      if (seq !== distanceRequestSeq) return;
+      if (!result?.coords) {
+        setDistanceStatus("Tap 'Use Current Location' or select Self pickup", 'warn');
+        return;
+      }
+      userCoords = result.coords;
+      await applyCoordinatesDistance(userCoords, seq, result.source, result.label);
+    }
+
+    function scheduleAddressDistanceCheck(immediate = false) {
+      clearTimeout(addressDebounceTimer);
+      const rawAddress = (document.getElementById('cust-address')?.value || '').trim();
+      if (!rawAddress) {
+        ++distanceRequestSeq;
+        userCoords = null;
+        setDistanceStatus('Verify distance from The Food Guru, Darbi, Sirsa.', 'muted');
+        return;
+      }
+      if (immediate) {
+        checkAddressDistance();
+        return;
+      }
+      addressDebounceTimer = setTimeout(() => { checkAddressDistance(); }, 700);
+    }
+
+    function updateCheckoutButton() {
+      const isPickup = document.getElementById('pickup-toggle').checked;
+      const out = !isPickup && verifiedDistanceKm !== null && verifiedDistanceKm > MAX_DELIVERY_RULE_KM;
+      const err = document.getElementById('checkout-error');
+      document.getElementById('whatsapp-order-btn').disabled = cart.length === 0 || out;
+      err.classList.toggle('hidden', !out);
+      if (out) err.textContent = 'Delivery is available only within 10 km of Near Govt School, Darbi, Sirsa.';
+    }
+
+    function placeWhatsAppOrder() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const isPickup = document.getElementById('pickup-toggle').checked;
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      const err = document.getElementById('checkout-error');
+      err.classList.add('hidden');
+      if (!cart.length || !name || !phone || !address) { err.textContent = 'Fill name, phone, address, and cart items.'; err.classList.remove('hidden'); return; }
+      if (!isPickup && verifiedDistanceKm !== null && verifiedDistanceKm > MAX_DELIVERY_RULE_KM) { err.textContent = 'Outside 10 km radius.'; err.classList.remove('hidden'); return; }
+      if (payment === 'UPI' && !uploadedScreenshot) { err.textContent = 'Upload UPI payment screenshot first.'; err.classList.remove('hidden'); return; }
+      const orderId = 'TFG-' + Math.floor(100000 + Math.random() * 900000);
+      const subtotal = cart.reduce((s, i) => s + i.qty * i.price, 0);
+      const itemsText = cart.map(i => `• ${i.name} (${i.variant}) x${i.qty} = ₹${i.qty * i.price}`).join('\n');
+      const mapUrl = userCoords ? `https://maps.google.com/?q=${userCoords.lat},${userCoords.lng}` : 'Not shared';
+      const distanceText = isPickup
+        ? 'Pickup'
+        : verifiedDistanceKm !== null
+          ? (drivingDistanceLabel || verifiedDistanceKm.toFixed(1) + ' km')
+          : 'Unverified';
+      const msg = [
+        '*THE FOOD GURU ORDER*',
+        `Order ID: ${orderId}`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Address: ${address}`,
+        `Distance: ${distanceText}`,
+        `Map: ${mapUrl}`,
+        itemsText,
+        `Subtotal: ₹${subtotal}`,
+        `Payment: ${payment === 'UPI' ? 'UPI (9306593207@fam) — NEEDS_MANUAL_REVIEW (Attach screenshot)' : 'COD'}`
+      ].join('\n');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function syncEveningAvailability() {
+      updateStoreHoursStatus();
+      renderMenu();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeLightbox(); } });
+    renderTabs();
+    updateCartUI();
+    syncEveningAvailability();
+    setInterval(syncEveningAvailability, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncEveningAvailability();
+    });
+  </script>
+</body>
+</html>
